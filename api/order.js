@@ -77,7 +77,8 @@ export default async function handler(req, res) {
       };
     });
 
-    const timestamp = new Date().toISOString();
+    // 台灣時間 (UTC+8) ISO 格式，例如 2026-12-07T00:57:00.000+08:00
+    const timestamp = new Date(Date.now() + 8 * 3600 * 1000).toISOString().replace('Z', '+08:00');
 
     // ── 寫入 Google Sheet（每個項目各自的老師）──
     const auth = await getAuth();
