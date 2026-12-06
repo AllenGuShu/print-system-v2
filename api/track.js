@@ -10,41 +10,31 @@ async function getAuth() {
 }
 
 export default async function handler(req, res) {
-  res.setHeader('Access-Control-Allow-Origin', '*');
-  res.setHeader('Access-Control-Allow-Methods', 'GET, OPTIONS');
+    res.setHeader('Access-Control-Allow-Methods', 'GET, OPTIONS');
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
   if (req.method === 'OPTIONS') return res.status(200).end();
   if (req.method !== 'GET') return res.status(405).json({ error: 'Method not allowed' });
 
-  const q0 = (req.query.q || req.query.orderId || '').toString().trim();
-  if (!q0) {
-    return res.status(400).json({ success: false, error: '請輸入訂單編號或客戶名' });
+  // 安全：必須輸入下單時產生的「查詢碼」（8 碼隨機），不提供檔案連結
+  const code = (req.query.code || '').toString().trim().toUpperCase();
+  if (!/^[A-Z2-9]{8}$/.test(code)) {
+    return res.status(400).json({ success: false, error: '請輸入 8 碼查詢碼（下單成功畫面與確認信中有提供）' });
   }
+  res.setHeader('Cache-Control', 'no-store');
 
   try {
     const auth   = await getAuth();
     const sheets = google.sheets({ version: 'v4', auth });
     const resp   = await sheets.spreadsheets.values.get({
       spreadsheetId: process.env.GOOGLE_SHEET_ID,
-      range: '訂單記錄!A:R',
+      range: '訂單記錄!A:S',
     });
 
     const rows = (resp.data.values || []).filter(r => r[0] && r[0] !== '訂單編號');
 
     // 欄位: A訂單編號 B時間 C客戶 D教室 E教師 F取件 G檔名 H類型 I數量 J頁數
     //       K封面檔 L內頁檔 M備註 N需確認 O實際張數 P紙單價 Q單本金額 R總金額
-    const isId = /^ORD-/i.test(q0);
-    let matched;
-    if (isId) {
-      matched = rows.filter(r => r[0] === q0);
-    } else {
-      // 用客戶名查詢（不分大小寫、包含即可）；至少 2 個字，避免一次列出全部訂單
-      if (q0.length < 2) {
-        return res.status(400).json({ success: false, error: '客戶名請至少輸入 2 個字' });
-      }
-      const kw = q0.toLowerCase();
-      matched = rows.filter(r => (r[2] || '').toString().toLowerCase().includes(kw));
-    }
+    const matched = rows.filter(r => (r[18] || '').toString().trim().toUpperCase() === code);
 
     // 依訂單編號分組
     const map = new Map();
@@ -58,8 +48,7 @@ export default async function handler(req, res) {
       map.get(r[0]).items.push({
         name: r[6], type: r[7],
         qty: Number(r[8]) || 0, pages: Number(r[9]) || 0,
-        coverLinks: r[10] ? r[10].split(' | ') : [],
-        innerLinks: r[11] ? r[11].split(' | ') : [],
+        fileCount: (r[10] ? r[10].split(' | ').length : 0) + (r[11] ? r[11].split(' | ').length : 0),
       });
     });
     const orders = Array.from(map.values())

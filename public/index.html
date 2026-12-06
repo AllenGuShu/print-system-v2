@@ -973,7 +973,7 @@ async function submitOrder(){
     if(data.success){
       document.getElementById('form-wrap').style.display='none';
       document.getElementById('success-screen').style.display='block';
-      document.getElementById('order-ref').textContent='訂單編號：'+data.orderId;
+      document.getElementById('order-ref').innerHTML='訂單編號：'+data.orderId+'<br><span style="display:inline-block;margin-top:8px">查詢碼：<b style="font-size:1.25em;letter-spacing:.12em">'+(data.queryCode||'—')+'</b></span><br><span style="font-size:12px;opacity:.7">查詢訂單時需要此查詢碼，請截圖或抄下保存</span>';
       window.scrollTo({top:0,behavior:'smooth'});
     }else throw new Error(data.error||'送出失敗');
   }catch(e){

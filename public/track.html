@@ -323,17 +323,17 @@ footer{border-top:1px solid var(--line-strong)!important}
   <div class="intro">
     <div class="intro-eyebrow">Order Lookup</div>
     <h1>查詢我的訂單</h1>
-    <p>輸入訂單編號或訂單客戶名，即可查看訂單的詳細內容與檔案連結</p>
+    <p>請輸入下單成功時取得的 8 碼查詢碼，即可查看訂單內容</p>
   </div>
 
   <div class="section">
     <div class="section-body">
-      <label>訂單編號 或 客戶名</label>
+      <label>查詢碼</label>
       <div class="search-row">
-        <input type="text" id="orderIdInput" placeholder="訂單編號（ORD-…）或客戶名" onkeydown="if(event.key==='Enter')doSearch()">
+        <input type="text" id="orderIdInput" placeholder="8 碼查詢碼" maxlength="8" autocapitalize="characters" autocomplete="off" style="text-transform:uppercase;letter-spacing:.15em" onkeydown="if(event.key==='Enter')doSearch()">
         <button class="search-btn" id="search-btn" onclick="doSearch()">查詢</button>
       </div>
-      <p class="search-hint">訂單編號可在下單成功畫面或確認信中找到；忘記編號可直接輸入下單時填的客戶名</p>
+      <p class="search-hint">查詢碼顯示在下單成功畫面，也會寄到確認信；為保護個資，無法以姓名查詢。忘記查詢碼請聯繫印刷廠</p>
     </div>
   </div>
 
@@ -347,7 +347,7 @@ async function doSearch(){
   const orderId = input.value.trim();
   const resultDiv = document.getElementById('result');
 
-  if(!orderId){
+  if(orderId.length!==8){
     input.focus();
     return;
   }
@@ -357,7 +357,7 @@ async function doSearch(){
   resultDiv.style.display = 'none';
 
   try{
-    const res = await fetch('/api/track?q=' + encodeURIComponent(orderId));
+    const res = await fetch('/api/track?code=' + encodeURIComponent(orderId));
     const data = await res.json();
 
     if(data.success && data.orders && data.orders.length){
@@ -392,11 +392,7 @@ function orderCard(order){
         <span>數量 ${it.qty} 份</span>
         <span>頁數 ${it.pages || '—'}</span>
       </div>
-      ${(it.coverLinks.length || it.innerLinks.length) ? `
-      <div class="item-links">
-        ${it.coverLinks.map((l,j)=>`<a href="${l}" target="_blank">📂 封面檔${j+1}</a>`).join('')}
-        ${it.innerLinks.map((l,j)=>`<a href="${l}" target="_blank">📄 內頁檔${j+1}</a>`).join('')}
-      </div>` : ''}
+      ${it.fileCount ? `<div class="item-row-meta"><span>已上傳 ${it.fileCount} 個檔案</span></div>` : ''}
     </div>
   `).join('');
 
@@ -428,7 +424,7 @@ function renderNotFound(msg){
   resultDiv.innerHTML = `
     <div class="not-found">
       <div class="icon">🔍</div>
-      <div>${msg || '查無符合的訂單，請確認訂單編號或客戶名是否正確'}</div>
+      <div>${msg || '查無符合的訂單，請確認查詢碼是否正確'}</div>
     </div>
   `;
 }

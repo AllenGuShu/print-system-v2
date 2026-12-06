@@ -56,11 +56,14 @@ export default async function handler(req, res) {
       if (now - v.ts > 5 * 60 * 1000) recentSubmissions.delete(key);
     }
     if (recentSubmissions.has(hash)) {
-      return res.status(200).json({ success: true, orderId: recentSubmissions.get(hash).orderId, duplicate: true });
+      return res.status(200).json({ success: true, orderId: recentSubmissions.get(hash).orderId, queryCode: recentSubmissions.get(hash).queryCode, duplicate: true });
     }
 
     const orderId = `ORD-${Date.now()}`;
-    recentSubmissions.set(hash, { orderId, ts: now });
+    // 查詢碼：8 碼隨機（去除易混淆字元），查詢訂單時必須輸入
+    const CODE_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+    const queryCode = Array.from(crypto.randomBytes(8), b => CODE_CHARS[b % CODE_CHARS.length]).join('');
+    recentSubmissions.set(hash, { orderId, queryCode, ts: now });
 
     // ── 計算金額 ──
     let grandTotal = 0;
@@ -89,12 +92,12 @@ export default async function handler(req, res) {
       item.name, item.type, item.qty, item.pages || '',
       item.coverLinks.join(' | '), item.innerLinks.join(' | '), note,
       item.needsReview ? '⚠需確認：' + (item.reviewReason || '') : '',
-      item.sheets, item.rate, item.unit, item.total,
+      item.sheets, item.rate, item.unit, item.total, queryCode,
     ]);
 
     await sheets.spreadsheets.values.append({
       spreadsheetId: process.env.GOOGLE_SHEET_ID,
-      range: `訂單記錄!A:R`,
+      range: `訂單記錄!A:S`,
       valueInputOption: 'RAW',
       requestBody: { values: rows },
     });
@@ -108,11 +111,11 @@ export default async function handler(req, res) {
     await Promise.allSettled([
       sendAdminNotification({ orderId, timestamp, customer, room, teacherList, pickup, note, items: calculatedItems, grandTotal, hasReviewNeeded, coverLinks: allCoverLinks, innerLinks: allInnerLinks, sheetUrl }),
       (teacherEmail && teacherEmail.includes('@'))
-        ? sendTeacherConfirmation({ orderId, teacherEmail, room, customer, pickup, note, items: calculatedItems })
+        ? sendTeacherConfirmation({ orderId, queryCode, teacherEmail, room, customer, pickup, note, items: calculatedItems })
         : Promise.resolve(),
     ]);
 
-    return res.status(200).json({ success: true, orderId });
+    return res.status(200).json({ success: true, orderId, queryCode });
 
   } catch (err) {
     console.error('Order error:', err);
@@ -172,7 +175,7 @@ async function sendAdminNotification({ orderId, timestamp, customer, room, teach
   await sendEmailViaAppsScript({ emailType: 'admin', subject, htmlBody: html, plainBody: plain });
 }
 
-async function sendTeacherConfirmation({ orderId, teacherEmail, room, customer, pickup, note, items }) {
+async function sendTeacherConfirmation({ orderId, queryCode, teacherEmail, room, customer, pickup, note, items }) {
   const itemRows = items.map((it, i) => `
     <tr>
       <td style="padding:6px 8px;border-bottom:1px solid #eee">${i+1}</td>
@@ -191,6 +194,7 @@ async function sendTeacherConfirmation({ orderId, teacherEmail, room, customer, 
     </div>
     <div style="padding:20px 24px;border:1px solid #eee;border-top:none">
       <p style="color:#333;font-size:14px;margin-bottom:14px">您的印刷訂單已成功送出，印刷廠已收到以下項目：</p>
+      <p style="background:#F3F4F6;padding:10px 14px;border-radius:8px;font-size:14px"><b>查詢碼：</b><span style="font-family:monospace;font-size:18px;letter-spacing:2px">${queryCode}</span><br><span style="font-size:11px;color:#888">查詢訂單時需輸入，請妥善保管</span></p>
       <p><b>教室：</b>${room}　<b>客戶名：</b>${customer}</p>
       <p><b>取件時間：</b>${pickup}</p>
       <table style="width:100%;border-collapse:collapse;font-size:13px;margin-top:12px">
@@ -202,7 +206,7 @@ async function sendTeacherConfirmation({ orderId, teacherEmail, room, customer, 
     </div>
   </div>`;
 
-  const plain = `【下單確認】\n訂單：${orderId}\n教室：${room}\n取件：${pickup}`;
+  const plain = `【下單確認】\n訂單：${orderId}\n查詢碼：${queryCode}\n教室：${room}\n取件：${pickup}`;
 
   await sendEmailViaAppsScript({ emailType: 'teacher', teacherEmail, subject: `【下單確認】您的印刷訂單已送出 — ${room}`, htmlBody: html, plainBody: plain });
 }
