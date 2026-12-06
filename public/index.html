@@ -363,12 +363,51 @@ textarea{resize:vertical; min-height:76px; line-height:1.6}
 .steps div{flex:1;min-width:150px;display:flex;align-items:center;gap:10px;font-size:13.5px;color:var(--ink2)}
 .steps em{flex:none;width:26px;height:26px;border-radius:50%;background:var(--safety-dim);color:var(--safety);font-style:normal;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center}
 .intro-eyebrow,.intro p{display:none}
+.hero h1{text-transform:none}
 .intro h1{font-family:'Noto Sans TC',sans-serif;text-transform:none;font-size:22px;border-left:4px solid var(--safety);padding-left:12px}
 .intro{padding:6px 4px 16px}
 .main{padding-top:22px}
 .foot-grid{max-width:980px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr;gap:20px;text-align:left;padding-bottom:14px;font-size:13px;color:var(--ink2);line-height:1.9}
 .foot-grid b{display:block;color:var(--ink);margin-bottom:4px}
 @media(max-width:820px){.svc{grid-template-columns:1fr 1fr}.hero h1{font-size:27px}.foot-grid{grid-template-columns:1fr}}
+
+/* ── 版面優化：單欄流程、欄位橫向排列 ── */
+.hero{padding:34px 16px 70px}
+.hero-in{display:grid;grid-template-columns:1.25fr 1fr;gap:34px;align-items:center}
+.hero h1{font-size:32px;margin-bottom:10px}
+.hero p{max-width:480px;font-size:15px}
+.hero-btns{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
+.hero-btns .hero-cta{margin-top:0}
+.hero-sub{display:inline-block;color:#fff;border:1px solid rgba(255,255,255,.55);padding:11px 22px;border-radius:8px;text-decoration:none;font-size:15px}
+.hero-card{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);border-radius:14px;padding:18px 20px;backdrop-filter:blur(4px)}
+.hero-card b{display:block;font-size:15px;margin-bottom:10px;letter-spacing:.06em}
+.hero-card ol{list-style:none;display:flex;flex-direction:column;gap:9px}
+.hero-card li{display:flex;align-items:center;gap:11px;font-size:14px;color:rgba(255,255,255,.95)}
+.hero-card em{flex:none;width:24px;height:24px;border-radius:50%;background:#F5A623;color:#2B1D00;font-style:normal;font-weight:700;font-size:12.5px;display:flex;align-items:center;justify-content:center}
+.svc{margin-top:-36px}
+.main{padding-top:26px}
+.form-grid{display:flex;flex-direction:column;gap:16px}
+.form-col{display:contents}
+.form-col:first-child .section:nth-child(2){order:3}
+.form-col:last-child{order:2;display:contents}
+.form-col:last-child .section{order:2}
+.form-col:first-child .section:first-child{order:1}
+.basic-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.basic-grid .field{margin-bottom:0}
+.item-body{display:grid;grid-template-columns:repeat(12,1fr);gap:14px 14px}
+.item-body>.field{grid-column:span 4;margin-bottom:0}
+.item-body>.grid2{display:contents}
+.item-body>.grid2>.field{grid-column:span 3;margin-bottom:0}
+.item-body .field-err{grid-column:1/-1}
+#note{min-height:90px}
+.section-title{font-size:16px}
+@media(max-width:900px){
+  .hero-in{grid-template-columns:1fr}.hero h1{font-size:26px}
+  .basic-grid{grid-template-columns:1fr 1fr}
+  .item-body>.field{grid-column:span 12}
+  .item-body>.grid2>.field{grid-column:span 6}
+}
+@media(max-width:520px){.basic-grid{grid-template-columns:1fr}.svc{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
@@ -391,19 +430,23 @@ textarea{resize:vertical; min-height:76px; line-height:1.6}
 </header>
 
 <section class="hero"><div class="hero-in">
-  <span class="tag">ONLINE PRINTING SERVICE</span>
-  <h1>專業印刷服務<br>線上輕鬆下單</h1>
-  <p>講義、考卷、教材一次搞定。上傳檔案、選擇裝訂方式，下單後自動通知印刷廠，隨時可線上查詢進度。</p>
-  <a class="hero-cta" href="#order-form">立即下單</a>
+  <div class="hero-l">
+    <span class="tag">ONLINE PRINTING SERVICE</span>
+    <h1>專業印刷服務，線上輕鬆下單</h1>
+    <p>講義、考卷、教材一次搞定。上傳檔案、選擇裝訂方式，下單後自動通知印刷廠，隨時可線上查詢進度。</p>
+    <div class="hero-btns"><a class="hero-cta" href="#order-form">立即下單</a><a class="hero-sub" href="/track">查詢訂單</a></div>
+  </div>
+  <div class="hero-r">
+    <div class="hero-card"><b>下單流程</b>
+      <ol><li><em>1</em><span>填寫教室、客戶名與取件時間</span></li><li><em>2</em><span>新增品項並上傳檔案</span></li><li><em>3</em><span>送出後印刷廠自動收到通知</span></li><li><em>4</em><span>隨時線上查詢進度</span></li></ol>
+    </div>
+  </div>
 </div></section>
 <div class="svc">
   <div><i>📚</i><b>膠裝／騎馬釘</b><span>講義、教材、小冊子，多種封面方式</span></div>
   <div><i>📄</i><b>單張／雙面印刷</b><span>A3、B4、A4、B5、A5 皆可，含左上斜釘</span></div>
   <div><i>🎨</i><b>彩色與頭條新聞</b><span>彩色文宣、DM、頭條新聞報</span></div>
   <div><i>📦</i><b>叫紙</b><span>整包叫紙，依包數計算</span></div>
-</div>
-<div class="steps">
-  <div><em>1</em>填寫教室與取件時間</div><div><em>2</em>新增品項並上傳檔案</div><div><em>3</em>送出後自動通知</div><div><em>4</em>線上查詢進度</div>
 </div>
 <main class="main">
 
@@ -434,7 +477,7 @@ textarea{resize:vertical; min-height:76px; line-height:1.6}
               <span class="section-title">基本資料</span>
             </div>
             <div class="section-body">
-              <div class="grid2">
+              <div class="basic-grid">
                 <div class="field">
                   <label>上課教室 <span class="req">*</span></label>
                   <select id="room"><option value="">請選擇教室</option>
@@ -445,21 +488,20 @@ textarea{resize:vertical; min-height:76px; line-height:1.6}
                   </select>
                   <div class="field-err" id="err-room">請選擇教室</div>
                 </div>
-                
-              </div>
-              <div class="field">
-                <label>您的 Email <span class="optional">（選填，填寫後將收到下單確認信）</span></label>
-                <input type="email" id="teacherEmail" placeholder="your@email.com">
-              </div>
-              <div class="field">
-                <label>訂單客戶名 <span class="req">*</span></label>
-                <input type="text" id="customer" placeholder="姓名或班級簡稱">
-                <div class="field-err" id="err-customer">請填寫客戶名</div>
-              </div>
-              <div class="field">
-                <label>取件時間 <span class="req">*</span></label>
-                <input type="date" id="pickup">
-                <div class="field-err" id="err-pickup">請選擇取件時間</div>
+                <div class="field">
+                  <label>訂單客戶名 <span class="req">*</span></label>
+                  <input type="text" id="customer" placeholder="姓名或班級簡稱">
+                  <div class="field-err" id="err-customer">請填寫客戶名</div>
+                </div>
+                <div class="field">
+                  <label>取件時間 <span class="req">*</span></label>
+                  <input type="date" id="pickup">
+                  <div class="field-err" id="err-pickup">請選擇取件時間</div>
+                </div>
+                <div class="field">
+                  <label>您的 Email <span class="optional">（選填，收下單確認信）</span></label>
+                  <input type="email" id="teacherEmail" placeholder="your@email.com">
+                </div>
               </div>
             </div>
           </div>
