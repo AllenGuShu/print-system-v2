@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>查詢訂單 — 印刷下單系統</title>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;900&family=JetBrains+Mono:wght@400;500;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700&family=Noto+Sans+TC:wght@400;500;600;700;900&family=JetBrains+Mono:wght@400;500;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 
@@ -234,6 +234,72 @@ input::placeholder{color:var(--ink3); font-family:'Noto Sans TC',sans-serif}
   .header-inner{height:60px}
   .header-title{font-size:15px}
 }
+/* ═══ 日系和風：和紙・墨藍・朱印 ═══ */
+:root{
+  --plate:#F6F2EA; --plate2:#EFE9DC; --panel:#FFFEFA; --panel-lt:#FFFEFA;
+  --steel:#DDD5C4; --steel-lt:#D0C7B3;
+  --ink:#1F2A44; --ink2:#4B5570; --ink3:#8B8F9B;
+  --safety:#B3362B; --safety-dim:rgba(179,54,43,.08);
+  --gauge-green:#5B7F6B; --gauge-green-dim:rgba(91,127,107,.12);
+  --press-red:#B3362B; --press-red-dim:rgba(179,54,43,.08);
+  --line:rgba(31,42,68,.10); --line-strong:rgba(31,42,68,.18);
+  --r4:2px; --r8:3px; --r12:4px;
+}
+body{background:var(--plate)!important;font-family:'Noto Sans TC',sans-serif;letter-spacing:.02em}
+h1,h2,.hero h1,.header-title,.section-title,.intro h1,#success-screen h2,.svc b,.hero-card b{font-family:'Noto Serif TC','Noto Sans TC',serif!important}
+.site-header{background:rgba(255,254,250,.96)!important;border-bottom:1px solid var(--line-strong)!important;box-shadow:none!important}
+.press-mark{background:var(--safety)!important;border:none!important;border-radius:3px!important;box-shadow:none!important;width:40px!important;height:40px!important}
+.press-mark::after{border:1px solid rgba(255,255,255,.55)!important;inset:4px!important;border-radius:1px!important}
+.press-mark svg path{stroke:#fff!important}
+.header-title{font-size:18px!important;letter-spacing:.14em!important;font-weight:700!important}
+.header-sub{letter-spacing:.2em!important;color:var(--ink3)!important}
+.version-tag{background:transparent!important;border:1px solid var(--line-strong);color:var(--ink2)!important;border-radius:2px!important;font-weight:400!important}
+.nav-track-link{border-radius:2px!important;border-color:var(--ink)!important;color:var(--ink)!important;background:transparent!important}
+.nav-track-link:hover{background:var(--ink)!important;color:#fff!important}
+.status-lamp .dot{background:var(--gauge-green)!important;box-shadow:none!important}
+/* hero：和紙底＋大標題 */
+.hero{background:var(--plate2)!important;color:var(--ink)!important;border-bottom:1px solid var(--line-strong);padding:54px 16px 84px!important}
+.hero::after{display:none!important}
+.hero::before{content:'';position:absolute;inset:0;background:repeating-radial-gradient(circle at 92% 20%,transparent 0 22px,rgba(31,42,68,.045) 22px 23px);pointer-events:none}
+.hero .tag{border:none!important;border-left:3px solid var(--safety)!important;border-radius:0!important;padding:2px 0 2px 12px!important;color:var(--safety);letter-spacing:.3em!important;font-size:11.5px!important}
+.hero h1{color:var(--ink)!important;font-weight:700!important;font-size:34px!important;letter-spacing:.12em!important;line-height:1.5!important}
+.hero p{color:var(--ink2)!important;letter-spacing:.06em;line-height:2!important}
+.hero-cta{background:var(--ink)!important;color:#fff!important;border-radius:2px!important;box-shadow:none!important;letter-spacing:.2em;font-weight:500!important;padding:13px 32px!important}
+.hero-cta:hover{background:var(--safety)!important}
+.hero-sub{color:var(--ink)!important;border:1px solid var(--ink)!important;border-radius:2px!important;letter-spacing:.2em;padding:12px 28px!important}
+.hero-card{background:var(--panel)!important;border:1px solid var(--line-strong)!important;border-radius:3px!important;backdrop-filter:none!important;padding:22px 26px!important;position:relative}
+.hero-card::before{content:'印';position:absolute;right:-1px;top:-1px;background:var(--safety);color:#fff;font-family:'Noto Serif TC',serif;width:30px;height:30px;display:flex;align-items:center;justify-content:center;font-size:15px}
+.hero-card b{color:var(--ink)!important;letter-spacing:.2em!important;border-bottom:1px solid var(--line-strong);padding-bottom:10px;margin-bottom:14px!important}
+.hero-card li{color:var(--ink)!important}
+.hero-card em{background:transparent!important;border:1px solid var(--safety);color:var(--safety)!important;font-family:'Noto Serif TC',serif}
+/* 服務卡 */
+.svc div{border-radius:2px!important;box-shadow:none!important;border:1px solid var(--line-strong)!important;background:var(--panel)!important;border-top:3px solid var(--ink)!important}
+.svc b{letter-spacing:.1em}
+.svc i{filter:grayscale(.6) saturate(.7)}
+/* 區塊 */
+.intro h1{border-left:3px solid var(--safety)!important;font-size:22px!important;letter-spacing:.14em!important}
+.section{background:var(--panel)!important;border:1px solid var(--line-strong)!important;border-radius:2px!important;box-shadow:none!important}
+.section-head{background:transparent!important;border-bottom:1px solid var(--line)!important}
+.section-badge{background:transparent!important;border:1px solid var(--safety)!important;color:var(--safety)!important;border-radius:50%!important;font-family:'Noto Serif TC',serif!important;font-weight:700}
+.section-title{letter-spacing:.14em;font-weight:700}
+input,select,textarea{background-color:#fff!important;border:1px solid var(--line-strong)!important;border-radius:2px!important;box-shadow:none!important;color:var(--ink)!important}
+input:focus,select:focus,textarea:focus{border-color:var(--ink)!important;box-shadow:0 0 0 3px rgba(31,42,68,.08)!important}
+label{color:var(--ink)!important;letter-spacing:.06em}
+.item-card{background:var(--plate)!important;border:1px solid var(--line-strong)!important;border-left:3px solid var(--safety)!important;border-radius:2px!important;box-shadow:none!important}
+.item-header{background:var(--panel)!important}
+.item-body{background:var(--plate)!important}
+.item-num{color:var(--safety)!important;letter-spacing:.2em}
+.file-drop{background:#fff!important;border:1px dashed var(--steel-lt)!important;border-radius:2px!important;color:var(--ink2)!important}
+.file-drop:hover{border-color:var(--safety)!important;color:var(--safety)!important;background:var(--safety-dim)!important}
+.add-item-btn{border:1px dashed var(--ink3)!important;background:transparent!important;border-radius:2px!important;color:var(--ink2)!important}
+.add-item-btn:hover{border-color:var(--ink)!important;color:var(--ink)!important}
+.submit-btn,.search-btn{background:var(--ink)!important;color:#fff!important;border-radius:2px!important;box-shadow:none!important;letter-spacing:.3em;font-weight:500!important}
+.submit-btn:hover,.search-btn:hover{background:var(--safety)!important;filter:none!important;transform:none!important}
+.submit-wrap{background:linear-gradient(180deg,rgba(246,242,234,0),var(--plate) 40%)!important}
+.submit-note{color:var(--ink3)!important}
+.req{color:var(--safety)!important}
+.result-card,.not-found{border-radius:2px!important;box-shadow:none!important}
+footer{border-top:1px solid var(--line-strong)!important}
 </style>
 </head>
 <body>
@@ -245,7 +311,7 @@ input::placeholder{color:var(--ink3); font-family:'Noto Sans TC',sans-serif}
     </div>
     <div class="header-text">
       <span class="header-title">查詢訂單</span>
-      <span class="header-sub">PRESS-CTRL // ORDER LOOKUP</span>
+      <span class="header-sub">訂單查詢 · ORDER LOOKUP</span>
     </div>
     <div class="header-right">
       <a href="/" class="nav-link">← 返回下單</a>
@@ -257,17 +323,17 @@ input::placeholder{color:var(--ink3); font-family:'Noto Sans TC',sans-serif}
   <div class="intro">
     <div class="intro-eyebrow">Order Lookup</div>
     <h1>查詢我的訂單</h1>
-    <p>輸入訂單編號，即可查看該筆訂單的詳細內容與檔案連結</p>
+    <p>輸入訂單編號或訂單客戶名，即可查看訂單的詳細內容與檔案連結</p>
   </div>
 
   <div class="section">
     <div class="section-body">
-      <label>訂單編號</label>
+      <label>訂單編號 或 客戶名</label>
       <div class="search-row">
-        <input type="text" id="orderIdInput" placeholder="例：ORD-1785588264063" onkeydown="if(event.key==='Enter')doSearch()">
+        <input type="text" id="orderIdInput" placeholder="訂單編號（ORD-…）或客戶名" onkeydown="if(event.key==='Enter')doSearch()">
         <button class="search-btn" id="search-btn" onclick="doSearch()">查詢</button>
       </div>
-      <p class="search-hint">訂單編號可在下單成功畫面或確認信中找到</p>
+      <p class="search-hint">訂單編號可在下單成功畫面或確認信中找到；忘記編號可直接輸入下單時填的客戶名</p>
     </div>
   </div>
 
@@ -291,13 +357,13 @@ async function doSearch(){
   resultDiv.style.display = 'none';
 
   try{
-    const res = await fetch('/api/track?orderId=' + encodeURIComponent(orderId));
+    const res = await fetch('/api/track?q=' + encodeURIComponent(orderId));
     const data = await res.json();
 
-    if(data.success && data.order){
-      renderOrder(data.order);
+    if(data.success && data.orders && data.orders.length){
+      renderOrders(data.orders);
     }else{
-      renderNotFound();
+      renderNotFound(data.error);
     }
   }catch(e){
     renderNotFound();
@@ -308,8 +374,13 @@ async function doSearch(){
   resultDiv.style.display = 'block';
 }
 
-function renderOrder(order){
+function renderOrders(list){
   const resultDiv = document.getElementById('result');
+  const head = list.length>1 ? `<p style="margin:4px 4px 12px;font-size:13.5px;color:var(--ink2)">找到 ${list.length} 筆訂單（新到舊）</p>` : '';
+  resultDiv.innerHTML = head + list.map(orderCard).join('');
+}
+
+function orderCard(order){
   const dt = new Date(order.timestamp);
   const dtStr = isNaN(dt) ? order.timestamp : `${dt.getFullYear()}/${dt.getMonth()+1}/${dt.getDate()} ${dt.getHours()}:${String(dt.getMinutes()).padStart(2,'0')}`;
 
@@ -329,7 +400,7 @@ function renderOrder(order){
     </div>
   `).join('');
 
-  resultDiv.innerHTML = `
+  return `
     <div class="result-card">
       <div class="result-head">
         <div class="check">
@@ -352,12 +423,12 @@ function renderOrder(order){
   `;
 }
 
-function renderNotFound(){
+function renderNotFound(msg){
   const resultDiv = document.getElementById('result');
   resultDiv.innerHTML = `
     <div class="not-found">
       <div class="icon">🔍</div>
-      <div>查無此訂單編號，請確認輸入是否正確</div>
+      <div>${msg || '查無符合的訂單，請確認訂單編號或客戶名是否正確'}</div>
     </div>
   `;
 }

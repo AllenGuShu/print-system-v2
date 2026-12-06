@@ -16,9 +16,9 @@ export default async function handler(req, res) {
   if (req.method === 'OPTIONS') return res.status(200).end();
   if (req.method !== 'GET') return res.status(405).json({ error: 'Method not allowed' });
 
-  const { orderId } = req.query;
-  if (!orderId || !orderId.trim()) {
-    return res.status(400).json({ success: false, error: '請提供訂單編號' });
+  const q0 = (req.query.q || req.query.orderId || '').toString().trim();
+  if (!q0) {
+    return res.status(400).json({ success: false, error: '請輸入訂單編號或客戶名' });
   }
 
   try {
@@ -33,26 +33,40 @@ export default async function handler(req, res) {
 
     // 欄位: A訂單編號 B時間 C客戶 D教室 E教師 F取件 G檔名 H類型 I數量 J頁數
     //       K封面檔 L內頁檔 M備註 N需確認 O實際張數 P紙單價 Q單本金額 R總金額
-    const target = orderId.trim();
-    const matched = rows.filter(r => r[0] === target);
-
-    if (matched.length === 0) {
-      return res.status(200).json({ success: true, order: null });
+    const isId = /^ORD-/i.test(q0);
+    let matched;
+    if (isId) {
+      matched = rows.filter(r => r[0] === q0);
+    } else {
+      // 用客戶名查詢（不分大小寫、包含即可）；至少 2 個字，避免一次列出全部訂單
+      if (q0.length < 2) {
+        return res.status(400).json({ success: false, error: '客戶名請至少輸入 2 個字' });
+      }
+      const kw = q0.toLowerCase();
+      matched = rows.filter(r => (r[2] || '').toString().toLowerCase().includes(kw));
     }
 
-    const first = matched[0];
-    const order = {
-      orderId: first[0], timestamp: first[1], customer: first[2],
-      room: first[3], teacher: first[4], pickup: first[5], note: first[12],
-      items: matched.map(r => ({
+    // 依訂單編號分組
+    const map = new Map();
+    matched.forEach(r => {
+      if (!map.has(r[0])) {
+        map.set(r[0], {
+          orderId: r[0], timestamp: r[1], customer: r[2],
+          room: r[3], teacher: r[4], pickup: r[5], note: r[12], items: [],
+        });
+      }
+      map.get(r[0]).items.push({
         name: r[6], type: r[7],
         qty: Number(r[8]) || 0, pages: Number(r[9]) || 0,
         coverLinks: r[10] ? r[10].split(' | ') : [],
         innerLinks: r[11] ? r[11].split(' | ') : [],
-      })),
-    };
+      });
+    });
+    const orders = Array.from(map.values())
+      .sort((x, y) => new Date(y.timestamp) - new Date(x.timestamp))
+      .slice(0, 30);
 
-    return res.status(200).json({ success: true, order });
+    return res.status(200).json({ success: true, order: orders[0] || null, orders });
 
   } catch (err) {
     console.error('Track error:', err);
