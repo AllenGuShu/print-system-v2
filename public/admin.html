@@ -45,6 +45,15 @@ td{padding:11px 13px;vertical-align:top}
 .ddet a{color:var(--accent);text-decoration:none;margin-right:8px}
 .empty{text-align:center;padding:60px 22px;color:var(--ink3)}
 .rc{display:inline-block;margin-left:6px;padding:1px 6px;border-radius:10px;font-size:10px;background:var(--ambd);color:var(--amber)}
+.tabs{display:flex;gap:8px;padding:0 22px 14px}
+.tab{padding:8px 18px;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--ink2);font-size:14px;cursor:pointer}
+.tab.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.mon{margin:0 22px 18px;background:var(--card);border:1px solid var(--border);border-radius:var(--r);overflow:hidden}
+.mon-h{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;background:var(--ad);font-weight:700;font-size:15px}
+.mon-h .amt{font-size:18px}
+.rm{padding:10px 18px 4px;font-weight:600;font-size:14px;display:flex;justify-content:space-between;border-top:1px solid var(--border)}
+.mon table{margin:0 0 6px}.mon td,.mon th{padding:6px 18px}
+.num{text-align:right;font-family:'DM Mono',monospace}
 .load{text-align:center;padding:40px;color:var(--ink3)}
 </style>
 </head>
@@ -68,7 +77,8 @@ td{padding:11px 13px;vertical-align:top}
       <button class="btn pri" onclick="exportCSV()">匯出 CSV</button>
     </div>
   </div>
-  <div class="stats">
+  <div class="tabs"><button class="tab on" id="t1" onclick="tab(1)">訂單列表</button><button class="tab" id="t2" onclick="tab(2)">月份統計（教室／老師）</button></div>
+  <div id="pg1"><div class="stats">
     <div class="sc"><div class="lbl">本月訂單</div><div class="val" id="s1">—</div></div>
     <div class="sc"><div class="lbl">本月金額</div><div class="val g" id="s2">—</div></div>
     <div class="sc"><div class="lbl">待取件</div><div class="val a" id="s3">—</div></div>
@@ -91,6 +101,13 @@ td{padding:11px 13px;vertical-align:top}
       <tbody id="tbody"></tbody>
     </table>
   </div>
+  </div>
+  <div id="pg2" style="display:none">
+    <div class="filt"><select class="fsel" id="sm" onchange="renderStats()"><option value="">全部月份</option></select>
+      <button class="btn pri" onclick="exportStats()">匯出統計 CSV</button>
+      <span style="font-size:12px;color:var(--ink3)">金額為依目前資料即時重算的結果</span></div>
+    <div id="statbox"></div>
+  </div>
 </div>
 
 <script>
@@ -102,6 +119,31 @@ async function login(){
     const d=await r.json();
     if(d.ok){sessionStorage.setItem('tok',d.token);go()}else document.getElementById('lerr').style.display='block';
   }catch{document.getElementById('lerr').style.display='block'}
+}
+function tab(n){document.getElementById('pg1').style.display=n==1?'block':'none';document.getElementById('pg2').style.display=n==2?'block':'none';document.getElementById('t1').classList.toggle('on',n==1);document.getElementById('t2').classList.toggle('on',n==2);if(n==2)renderStats()}
+function agg(){const M={};orders.forEach(o=>{const m=(o.timestamp||'').slice(0,7)||'未知';(o.items||[]).forEach(x=>{const room=o.room||'未填教室',t=(x.teacher||o.teacher||'未填老師');const R=(M[m]=M[m]||{})[room]=M[m][room]||{};const T=R[t]=R[t]||{orders:new Set(),items:0,qty:0,amt:0};T.orders.add(o.orderId);T.items++;T.qty+=x.qty||0;T.amt+=x.total||0})});return M}
+function renderStats(){
+  const M=agg(),sel=document.getElementById('sm'),cur=sel.value;
+  const months=Object.keys(M).sort().reverse();
+  sel.innerHTML='<option value="">全部月份</option>'+months.map(m=>`<option ${m===cur?'selected':''}>${m}</option>`).join('');
+  const box=document.getElementById('statbox');box.innerHTML='';
+  months.filter(m=>!cur||m===cur).forEach(m=>{
+    let mt=0,html='';
+    Object.keys(M[m]).sort().forEach(room=>{
+      const ts=M[m][room];let rt=0;
+      const rows=Object.keys(ts).sort((a,b)=>ts[b].amt-ts[a].amt).map(t=>{const v=ts[t];rt+=v.amt;return `<tr><td>${t}</td><td class="num">${v.orders.size}</td><td class="num">${v.items}</td><td class="num">${v.qty}</td><td class="num">$${Math.round(v.amt).toLocaleString()}</td></tr>`}).join('');
+      mt+=rt;
+      html+=`<div class="rm"><span>🏫 ${room}</span><span class="amt">$${Math.round(rt).toLocaleString()}</span></div><table><thead><tr><th>老師</th><th class="num">訂單</th><th class="num">項目</th><th class="num">份數</th><th class="num">金額</th></tr></thead><tbody>${rows}</tbody></table>`;
+    });
+    box.innerHTML+=`<div class="mon"><div class="mon-h"><span>📅 ${m}</span><span class="amt">月合計 $${Math.round(mt).toLocaleString()}</span></div>${html}</div>`;
+  });
+  if(!box.innerHTML)box.innerHTML='<div class="empty">沒有資料</div>';
+}
+function exportStats(){
+  const M=agg(),cur=document.getElementById('sm').value,rows=[['月份','教室','老師','訂單數','項目數','份數','金額']];
+  Object.keys(M).sort().filter(m=>!cur||m===cur).forEach(m=>Object.keys(M[m]).sort().forEach(r=>Object.keys(M[m][r]).sort().forEach(t=>{const v=M[m][r][t];rows.push([m,r,t,v.orders.size,v.items,v.qty,Math.round(v.amt)])})));
+  const csv=rows.map(r=>r.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(',')).join('\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8;'}));a.download=`月份統計_${new Date().toISOString().slice(0,10)}.csv`;a.click();
 }
 function go(){document.getElementById('gate').style.display='none';document.getElementById('app').style.display='block';load()}
 async function load(){

@@ -340,6 +340,35 @@ textarea{resize:vertical; min-height:76px; line-height:1.6}
   .header-inner{height:60px}
   .header-title{font-size:15px}
 }
+
+/* ── 專業官網風格覆蓋 ── */
+.site-header{background:#fff;border-bottom:1px solid var(--line-strong);box-shadow:0 1px 8px rgba(31,41,51,.06)}
+.header-inner{max-width:980px}
+.header-title{font-family:'Noto Sans TC',sans-serif;text-transform:none;font-size:19px;letter-spacing:.04em}
+.header-sub{font-family:'Noto Sans TC',sans-serif;letter-spacing:.12em;font-size:11px}
+.nav-track-link{font-family:'Noto Sans TC',sans-serif;text-transform:none;font-size:13px;background:#fff}
+.hero{background:linear-gradient(120deg,#17407A 0%,#2A66B8 60%,#3B82D6 100%);color:#fff;padding:46px 16px 70px;position:relative;overflow:hidden}
+.hero::after{content:'';position:absolute;right:-80px;top:-80px;width:340px;height:340px;border-radius:50%;background:rgba(255,255,255,.07)}
+.hero-in{max-width:980px;margin:0 auto;position:relative;z-index:1}
+.hero .tag{display:inline-block;font-size:12px;letter-spacing:.14em;padding:5px 12px;border:1px solid rgba(255,255,255,.4);border-radius:20px;margin-bottom:16px}
+.hero h1{font-size:34px;font-weight:900;letter-spacing:.03em;line-height:1.3;margin-bottom:12px}
+.hero p{font-size:15.5px;line-height:1.8;color:rgba(255,255,255,.88);max-width:560px}
+.hero-cta{display:inline-block;margin-top:22px;background:#F5A623;color:#2B1D00;font-weight:700;font-size:15px;padding:12px 26px;border-radius:8px;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+.svc{max-width:980px;margin:-40px auto 0;padding:0 16px;display:grid;grid-template-columns:repeat(4,1fr);gap:12px;position:relative;z-index:2}
+.svc div{background:#fff;border:1px solid var(--line-strong);border-radius:12px;padding:16px 16px 14px;box-shadow:0 4px 16px rgba(31,41,51,.10)}
+.svc b{display:block;font-size:15px;color:var(--ink);margin-bottom:4px}
+.svc span{font-size:12.5px;color:var(--ink2);line-height:1.6}
+.svc i{display:block;font-style:normal;font-size:22px;margin-bottom:6px}
+.steps{max-width:980px;margin:26px auto 0;padding:0 16px;display:flex;gap:10px;flex-wrap:wrap}
+.steps div{flex:1;min-width:150px;display:flex;align-items:center;gap:10px;font-size:13.5px;color:var(--ink2)}
+.steps em{flex:none;width:26px;height:26px;border-radius:50%;background:var(--safety-dim);color:var(--safety);font-style:normal;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center}
+.intro-eyebrow,.intro p{display:none}
+.intro h1{font-family:'Noto Sans TC',sans-serif;text-transform:none;font-size:22px;border-left:4px solid var(--safety);padding-left:12px}
+.intro{padding:6px 4px 16px}
+.main{padding-top:22px}
+.foot-grid{max-width:980px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr;gap:20px;text-align:left;padding-bottom:14px;font-size:13px;color:var(--ink2);line-height:1.9}
+.foot-grid b{display:block;color:var(--ink);margin-bottom:4px}
+@media(max-width:820px){.svc{grid-template-columns:1fr 1fr}.hero h1{font-size:27px}.foot-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -351,16 +380,31 @@ textarea{resize:vertical; min-height:76px; line-height:1.6}
     </div>
     <div class="header-text">
       <span class="header-title">印刷下單系統</span>
-      <span class="header-sub">PRESS-CTRL // ORDER TERMINAL</span>
+      <span class="header-sub">專業印刷 · 線上下單</span>
     </div>
     <div class="header-right" style="display:flex;align-items:center;gap:12px">
-      <span class="version-tag">v1.0.24</span>
+      <span class="version-tag">v1.0.25</span>
       <a href="/track" class="nav-track-link">查詢訂單</a>
       <span class="status-lamp"><span class="dot"></span>Online</span>
     </div>
   </div>
 </header>
 
+<section class="hero"><div class="hero-in">
+  <span class="tag">ONLINE PRINTING SERVICE</span>
+  <h1>專業印刷服務<br>線上輕鬆下單</h1>
+  <p>講義、考卷、教材一次搞定。上傳檔案、選擇裝訂方式，下單後自動通知印刷廠，隨時可線上查詢進度。</p>
+  <a class="hero-cta" href="#order-form">立即下單</a>
+</div></section>
+<div class="svc">
+  <div><i>📚</i><b>膠裝／騎馬釘</b><span>講義、教材、小冊子，多種封面方式</span></div>
+  <div><i>📄</i><b>單張／雙面印刷</b><span>A3、B4、A4、B5、A5 皆可，含左上斜釘</span></div>
+  <div><i>🎨</i><b>彩色與頭條新聞</b><span>彩色文宣、DM、頭條新聞報</span></div>
+  <div><i>📦</i><b>叫紙</b><span>整包叫紙，依包數計算</span></div>
+</div>
+<div class="steps">
+  <div><em>1</em>填寫教室與取件時間</div><div><em>2</em>新增品項並上傳檔案</div><div><em>3</em>送出後自動通知</div><div><em>4</em>線上查詢進度</div>
+</div>
 <main class="main">
 
   <div id="success-screen">
@@ -377,7 +421,7 @@ textarea{resize:vertical; min-height:76px; line-height:1.6}
   <div id="form-wrap">
     <div class="intro">
       <div class="intro-eyebrow">Print Order Terminal</div>
-      <h1>填寫印刷需求</h1>
+      <h1>填寫訂單資料</h1>
       <p>選好教室與老師，逐項填入印刷品項，送出後印刷廠即會收到通知</p>
     </div>
 
@@ -474,21 +518,24 @@ const TYPES=[
  {v:'彩色文宣DM-A4',b:0,c:0,f:4.5},{v:'彩色文宣DM-B4',b:0,c:0,f:6.5},
  {v:'叫紙A4',b:0,c:0,f:90},{v:'叫紙B4',b:0,c:0,f:135},{v:'叫紙A3',b:0,c:0,f:175},
  {v:'叫紙A5',b:0,c:0,f:75},{v:'叫紙B5',b:0,c:0,f:85},
+ {v:'A4單面（左上斜釘）',b:3,c:0},{v:'A4雙面（左上斜釘）',b:3,c:0},{v:'B4雙面（左上斜釘）',b:3,c:0},{v:'A3雙面（左上斜釘）',b:3,c:0},{v:'騎馬釘B5（牛皮紙封面）',b:0,c:5.0},{v:'騎馬釘B5（上字封面）',b:0,c:5.0},{v:'騎馬釘B5（無封面）',b:3,c:0},{v:'膠裝A5（上字封面）',b:12,c:4.5},{v:'A5雙面（無裝訂）',b:0,c:0},{v:'B5單面（無封面）',b:0,c:0},{v:'B5雙面（無裝訂）',b:0,c:0},{v:'彩色印刷B4單面',b:0,c:0,f:6.5},{v:'彩色印刷B4雙面',b:0,c:0,f:13},{v:'彩色印刷A3單面',b:0,c:0,f:9},{v:'彩色印刷A3雙面',b:0,c:0,f:18},{v:'彩色文宣DM-A3',b:0,c:0,f:9},
  {v:'頭條新聞A5（黑白）',b:0,c:0,f:0.8},{v:'頭條新聞A5（彩色）',b:0,c:0,f:1.5},
  {v:'頭條新聞B5（黑白）',b:0,c:0,f:1.2},{v:'頭條新聞B5（彩色）',b:0,c:0,f:2.0},
 ];
 
 let itemCounter=0;
 const TYPE_OPTIONS=`
-<optgroup label="── 膠裝系列 ──"><option>膠裝A4（上字封面）</option><option>膠裝A4（牛皮紙封面）</option><option>膠裝A4（自備無上字）</option><option>膠裝A4（許豪自備封面）</option><option>膠裝A4（許錡加工封面）</option></optgroup>
+<optgroup label="── 膠裝系列 ──"><option>膠裝A4（上字封面）</option><option>膠裝A4（牛皮紙封面）</option><option>膠裝A4（自備無上字）</option><option>膠裝A4（許豪自備封面）</option><option>膠裝A4（許錡加工封面）</option><option>膠裝A5（上字封面）</option></optgroup>
+<optgroup label="── 騎馬釘B5 ──"><option>騎馬釘B5（牛皮紙封面）</option><option>騎馬釘B5（上字封面）</option><option>騎馬釘B5（無封面）</option></optgroup>
 <optgroup label="── 騎馬釘A3 ──"><option>騎馬釘A3（牛皮紙封面）</option><option>騎馬釘A3（上字封面）</option><option>騎馬釘A3（無封面）</option><option>騎馬釘A3（許錡自備封面）</option></optgroup>
 <optgroup label="── 騎馬釘B4 ──"><option>騎馬釘B4（牛皮紙封面）</option><option>騎馬釘B4（上字封面）</option><option>騎馬釘B4（自備封面）</option><option>騎馬釘B4（無封面）</option></optgroup>
 <optgroup label="── 騎馬釘A4 ──"><option>騎馬釘A4（牛皮紙封面）</option><option>騎馬釘A4（上字封面）</option><option>騎馬釘A4（無封面）</option></optgroup>
 <optgroup label="── 左側兩釘 ──"><option>A4左側兩釘（無封面）</option><option>A3左側兩釘（無封面）</option><option>B4左側兩釘（無封面）</option></optgroup>
-<optgroup label="── 單張/雙面 ──"><option>B5單張</option><option>A5單張（無封面）</option><option>A4單面（無封面）</option><option>B4單面（無封面）</option><option>A3單面（無封面）</option><option>A4雙面（無裝訂）</option><option>B4雙面（無裝訂）</option><option>A3雙面（無裝訂）</option></optgroup>
+<optgroup label="── 雙面／單面＋左上斜釘 ──"><option>A4單面（左上斜釘）</option><option>A4雙面（左上斜釘）</option><option>B4雙面（左上斜釘）</option><option>A3雙面（左上斜釘）</option></optgroup>
+<optgroup label="── 單張/雙面 ──"><option>B5單張</option><option>A5單張（無封面）</option><option>A4單面（無封面）</option><option>B4單面（無封面）</option><option>A3單面（無封面）</option><option>A4雙面（無裝訂）</option><option>B4雙面（無裝訂）</option><option>A3雙面（無裝訂）</option><option>A5雙面（無裝訂）</option><option>B5單面（無封面）</option><option>B5雙面（無裝訂）</option></optgroup>
 <optgroup label="── 頭條新聞 ──"><option>頭條新聞A5（黑白）</option><option>頭條新聞A5（彩色）</option><option>頭條新聞B5（黑白）</option><option>頭條新聞B5（彩色）</option></optgroup>
 <optgroup label="── 叫紙 ──"><option>叫紙A4</option><option>叫紙B4</option><option>叫紙A3</option><option>叫紙A5</option><option>叫紙B5</option></optgroup>
-<optgroup label="── 彩色印刷/DM ──"><option>彩色印刷A4單面</option><option>彩色印刷A4雙面</option><option>彩色文宣DM-A4</option><option>彩色文宣DM-B4</option></optgroup>`;
+<optgroup label="── 彩色印刷/DM ──"><option>彩色印刷A4單面</option><option>彩色印刷A4雙面</option><option>彩色文宣DM-A4</option><option>彩色印刷B4單面</option><option>彩色印刷B4雙面</option><option>彩色印刷A3單面</option><option>彩色印刷A3雙面</option><option>彩色文宣DM-B4</option><option>彩色文宣DM-A3</option></optgroup>`;
 
 function addItem(){
   itemCounter++;const id=itemCounter;
@@ -818,10 +865,13 @@ restoreMemory();
 addItem();
 </script>
 
-<footer style="max-width:980px;margin:36px auto 0;padding:20px 16px;text-align:center;border-top:1px solid var(--line)">
-  <p style="font-family:'JetBrains Mono',monospace;font-size:10.5px;color:var(--ink3);letter-spacing:.04em">
-    © GUSHUCUN · Print Order Terminal · Version 1.0.24
-  </p>
+<footer style="max-width:980px;margin:36px auto 0;padding:24px 16px 20px;border-top:1px solid var(--line-strong)">
+  <div class="foot-grid">
+    <div><b>印刷下單系統</b>專業印刷線上下單平台，檔案單檔最大支援 100MB，支援 PDF 等常見格式。</div>
+    <div><b>服務項目</b>膠裝・騎馬釘<br>單張／雙面・左上斜釘<br>彩色・頭條新聞・叫紙</div>
+    <div><b>快速連結</b><a href="/track" style="color:var(--ink2)">查詢訂單</a><br><a href="#order-form" style="color:var(--ink2)">我要下單</a></div>
+  </div>
+  <p style="text-align:center;font-size:12px;color:var(--ink3);letter-spacing:.04em">© GUSHUCUN · Version 1.0.25</p>
 </footer>
 
 </body>

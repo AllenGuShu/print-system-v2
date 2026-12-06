@@ -59,7 +59,7 @@ export default async function handler(req, res) {
       if (flagged) order.hasReviewNeeded = true;
       if (changed) order.hasRecalc = true;
       order.items.push({
-        name: itemName, type: itemType,
+        name: itemName, type: itemType, teacher: teacher || '',
         qty: Number(itemQty) || 0, pages: Number(itemPages) || 0,
         unit: live ? c.unit : (Number(unit) || 0), total: t,
         storedTotal: stored, changed,
