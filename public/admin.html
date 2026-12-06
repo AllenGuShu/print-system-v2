@@ -6,11 +6,11 @@
 <title>印刷後台管理</title>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0F1117;--card:#1A1D27;--ink:#F0EEE8;--ink2:#9A98A8;--ink3:#5A5870;--accent:#4F7BFF;--ad:rgba(79,123,255,.15);--green:#34C97A;--gd:rgba(52,201,122,.12);--amber:#F5A623;--ambd:rgba(245,166,35,.12);--red:#FF5B5B;--border:rgba(255,255,255,.08);--r:12px}
+:root{--bg:#F3F5F8;--card:#FFFFFF;--ink:#1F2933;--ink2:#4B5865;--ink3:#7A8794;--accent:#2F5BE0;--ad:rgba(47,91,224,.10);--green:#2F855A;--gd:rgba(47,133,90,.12);--amber:#B7791F;--ambd:rgba(217,138,0,.14);--red:#C53030;--border:rgba(31,41,51,.12);--r:12px}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:'Noto Sans TC',sans-serif;background:var(--bg);color:var(--ink);min-height:100vh}
 #gate{position:fixed;inset:0;background:var(--bg);display:flex;align-items:center;justify-content:center;z-index:999}
-.lbox{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:40px;width:300px;text-align:center}
+.lbox{box-shadow:0 8px 28px rgba(31,41,51,.12);background:var(--card);border:1px solid var(--border);border-radius:16px;padding:40px;width:300px;text-align:center}
 .lbox h2{font-size:19px;margin-bottom:5px}.lbox p{font-size:13px;color:var(--ink2);margin-bottom:22px}
 .lbox input{width:100%;padding:11px 13px;background:var(--bg);border:1.5px solid var(--border);border-radius:8px;color:var(--ink);font-size:14px;outline:none;margin-bottom:11px;text-align:center;letter-spacing:.2em}
 .lbox button{width:100%;padding:11px;background:var(--accent);color:#fff;border:none;border-radius:8px;font-size:14px;cursor:pointer;font-weight:600}
@@ -33,7 +33,7 @@ body{font-family:'Noto Sans TC',sans-serif;background:var(--bg);color:var(--ink)
 table{width:100%;border-collapse:collapse;font-size:13px}
 th{text-align:left;padding:9px 13px;font-size:11px;font-weight:600;color:var(--ink3);text-transform:uppercase;border-bottom:1px solid var(--border);white-space:nowrap}
 tbody tr{border-bottom:1px solid var(--border)}
-tbody tr:hover{background:rgba(255,255,255,.03)}
+tbody tr:hover{background:rgba(31,41,51,.04)}
 td{padding:11px 13px;vertical-align:top}
 .badge{display:inline-block;padding:2px 7px;border-radius:20px;font-size:11px}
 .bb{background:var(--ad);color:var(--accent)}.ba{background:var(--ambd);color:var(--amber)}
@@ -44,6 +44,7 @@ td{padding:11px 13px;vertical-align:top}
 .ddet.show{display:block}
 .ddet a{color:var(--accent);text-decoration:none;margin-right:8px}
 .empty{text-align:center;padding:60px 22px;color:var(--ink3)}
+.rc{display:inline-block;margin-left:6px;padding:1px 6px;border-radius:10px;font-size:10px;background:var(--ambd);color:var(--amber)}
 .load{text-align:center;padding:40px;color:var(--ink3)}
 </style>
 </head>
@@ -149,9 +150,9 @@ function render(){
     const pk=o.pickup?new Date(o.pickup+'T00:00:00').toLocaleDateString('zh-TW',{month:'short',day:'numeric'}):'—';
     const soon=o.pickup&&new Date(o.pickup+'T23:59:59')>=new Date();
     const fileLinks=[...(o.coverLinks||[]).map((l,i)=>`<a href="${l}" target="_blank">📂封面${i+1}</a>`),...(o.innerLinks||[]).map((l,i)=>`<a href="${l}" target="_blank">📄內頁${i+1}</a>`)].join(' ');
-    const det=(o.items||[]).map((x,i)=>`<div>${i+1}. ${x.name} / ${x.type} / ${x.qty}份${x.pages?' / '+x.pages+'頁':''} <span style="color:var(--green)">$${(x.total||0).toLocaleString()}</span></div>`).join('')+(fileLinks?`<div style="margin-top:4px">${fileLinks}</div>`:'');
+    const det=(o.items||[]).map((x,i)=>`<div>${i+1}. ${x.name} / ${x.type} / ${x.qty}份${x.pages?' / '+x.pages+'頁':''} <span style="color:var(--green)">$${(x.total||0).toLocaleString()}</span>${x.changed?`<span class="rc" title="表單原記錄 $${(x.storedTotal||0).toLocaleString()}">已重算（原 $${(x.storedTotal||0).toLocaleString()}）</span>`:''}</div>`).join('')+(fileLinks?`<div style="margin-top:4px">${fileLinks}</div>`:'');
     const tr=document.createElement('tr');
-    if(o.hasReviewNeeded) tr.style.background='rgba(224,104,92,.06)';
+    if(o.hasReviewNeeded) tr.style.background='rgba(197,48,48,.06)';
     tr.innerHTML=`
       <td><div class="oid">${(o.orderId||'').slice(-8)}</div>${o.hasReviewNeeded?'<div style="color:var(--red);font-size:10px;font-weight:600;margin-top:2px">⚠ 需確認</div>':''}</td>
       <td style="color:var(--ink2);font-size:12px;white-space:nowrap">${ds}</td>
@@ -159,7 +160,7 @@ function render(){
       <td><span class="badge bb">${o.room||'—'}</span></td>
       <td>${soon?`<span class="badge ba">${pk}</span>`:pk}</td>
       <td><button class="dtog" onclick="tog(this)">▶ ${(o.items||[]).length} 項</button><div class="ddet">${det}</div></td>
-      <td>${o.hasReviewNeeded?'<span style="color:var(--red);font-size:12px;font-weight:600">部分待確認</span>':`<span class="amt">$${(o.grandTotal||0).toLocaleString()}</span>`}</td>`;
+      <td>${o.hasReviewNeeded?'<span style="color:var(--red);font-size:12px;font-weight:600">部分待確認</span>':`<span class="amt">$${(o.grandTotal||0).toLocaleString()}</span>${o.hasRecalc?'<span class="rc">已重算</span>':''}`}</td>`;
     tbody.appendChild(tr);
   });
 }

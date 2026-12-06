@@ -1,4 +1,5 @@
 import { google } from 'googleapis';
+import { calcPrice } from '../lib/pricing.js';
 
 async function getAuth() {
   const credentials = JSON.parse(process.env.GOOGLE_SERVICE_ACCOUNT_JSON);
@@ -46,15 +47,23 @@ export default async function handler(req, res) {
         });
       }
       const order = orderMap.get(orderId);
-      const t = Number(total) || 0;
+      // 金額一律依「表單目前的」類型/數量/頁數/老師即時重算，
+      // 後台改了資料，這裡馬上跟著變，不必重新計算
+      const stored = Number(total) || 0;
+      const c = calcPrice(itemType, itemPages, itemQty, teacher);
+      const live = !c.needsReview;
+      const t = live ? c.total : stored;
+      const changed = live && Math.abs(t - stored) > 0.5;
       order.grandTotal += t;
-      const flagged = !!(needsReview && needsReview.trim());
+      const flagged = !live;
       if (flagged) order.hasReviewNeeded = true;
+      if (changed) order.hasRecalc = true;
       order.items.push({
         name: itemName, type: itemType,
         qty: Number(itemQty) || 0, pages: Number(itemPages) || 0,
-        unit: Number(unit) || 0, total: t,
-        needsReview: flagged, reviewReason: needsReview || '',
+        unit: live ? c.unit : (Number(unit) || 0), total: t,
+        storedTotal: stored, changed,
+        needsReview: flagged, reviewReason: live ? '' : (c.reviewReason || needsReview || ''),
       });
     });
 

@@ -10,23 +10,23 @@
 
 /* ── 工業印刷機控制台配色 ── */
 :root{
-  --plate:      #14171A;
-  --plate2:     #1B1F23;
-  --panel:      #21262B;
-  --panel-lt:   #2A3037;
-  --steel:      #3A414A;
-  --steel-lt:   #4A525C;
-  --ink:        #E8E6DF;
-  --ink2:       #9CA3AB;
-  --ink3:       #676E76;
-  --safety:     #E8A317;
-  --safety-dim: rgba(232,163,23,.14);
-  --press-red:  #C4402F;
-  --press-red-dim: rgba(196,64,47,.14);
-  --gauge-green:#5A9B6E;
-  --gauge-green-dim: rgba(90,155,110,.14);
-  --line:       rgba(232,230,223,.09);
-  --line-strong:rgba(232,230,223,.16);
+  --plate:      #F3F5F8;
+  --plate2:     #EAEEF3;
+  --panel:      #FFFFFF;
+  --panel-lt:   #F8FAFC;
+  --steel:      #D5DCE4;
+  --steel-lt:   #C2CBD6;
+  --ink:        #1F2933;
+  --ink2:       #4B5865;
+  --ink3:       #7A8794;
+  --safety:     #D98A00;
+  --safety-dim: rgba(217,138,0,.13);
+  --press-red:  #C53030;
+  --press-red-dim: rgba(197,48,48,.10);
+  --gauge-green:#2F855A;
+  --gauge-green-dim: rgba(47,133,90,.12);
+  --line:       rgba(31,41,51,.10);
+  --line-strong:rgba(31,41,51,.20);
   --r4:4px; --r8:8px; --r12:12px;
 }
 
@@ -34,10 +34,9 @@ html{scroll-behavior:smooth}
 body{
   font-family:'Noto Sans TC',sans-serif;
   background:
-    radial-gradient(ellipse 1200px 600px at 20% -10%, rgba(232,163,23,.05), transparent 60%),
-    radial-gradient(ellipse 900px 500px at 100% 110%, rgba(196,64,47,.04), transparent 55%),
-    repeating-linear-gradient(135deg, rgba(255,255,255,.012) 0px, rgba(255,255,255,.012) 1px, transparent 1px, transparent 3px),
-    var(--plate);
+    radial-gradient(ellipse 1200px 600px at 20% -10%, rgba(232,163,23,.10), transparent 60%),
+    radial-gradient(ellipse 900px 500px at 100% 110%, rgba(79,123,255,.06), transparent 55%),
+        var(--plate);
   color:var(--ink);
   min-height:100vh;
   padding-bottom:70px;
@@ -48,7 +47,7 @@ body{
 .site-header{
   background:linear-gradient(180deg, var(--panel-lt), var(--panel));
   border-bottom:3px solid var(--steel);
-  box-shadow:0 4px 18px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.04);
+  box-shadow:0 2px 10px rgba(31,41,51,.08);
   padding:0 20px;
   position:sticky; top:0; z-index:100;
 }
@@ -60,8 +59,8 @@ body{
   width:44px; height:44px; flex-shrink:0;
   background:linear-gradient(155deg, var(--steel-lt), var(--steel) 60%);
   border-radius:var(--r8);
-  border:1px solid rgba(255,255,255,.08);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.12), inset 0 -2px 4px rgba(0,0,0,.35), 0 2px 6px rgba(0,0,0,.4);
+  border:1px solid var(--line-strong);
+  box-shadow:0 1px 3px rgba(31,41,51,.15);
   display:flex; align-items:center; justify-content:center;
   position:relative;
 }
@@ -131,19 +130,19 @@ body{
   border-radius:var(--r12);
   overflow:hidden;
   margin-bottom:14px;
-  box-shadow:0 3px 14px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.03);
+  box-shadow:0 1px 6px rgba(31,41,51,.08);
 }
 .section-head{
   padding:15px 20px 13px;
   border-bottom:1px solid var(--line);
   display:flex; align-items:center; gap:11px;
-  background:linear-gradient(180deg, rgba(255,255,255,.02), transparent);
+  background:linear-gradient(180deg, rgba(31,41,51,.02), transparent);
 }
 .section-badge{
   width:28px; height:28px; border-radius:var(--r4);
   background:var(--plate);
   border:1px solid var(--line-strong);
-  box-shadow:inset 0 1px 3px rgba(0,0,0,.5);
+  box-shadow:inset 0 1px 3px rgba(31,41,51,.15);
   display:flex; align-items:center; justify-content:center;
   font-family:'JetBrains Mono',monospace; font-size:12.5px; font-weight:700; color:var(--safety);
   flex-shrink:0;
@@ -175,16 +174,16 @@ input[type=text],input[type=email],input[type=date],input[type=number],select,te
   border:1px solid var(--line-strong);
   border-radius:var(--r8);
   outline:none; appearance:none;
-  box-shadow:inset 0 2px 4px rgba(0,0,0,.3);
+  box-shadow:inset 0 1px 2px rgba(31,41,51,.08);
   transition:border-color .15s, box-shadow .15s;
 }
 input:focus,select:focus,textarea:focus{
   border-color:var(--safety);
-  box-shadow:inset 0 2px 4px rgba(0,0,0,.3), 0 0 0 3px var(--safety-dim);
+  box-shadow:inset 0 1px 2px rgba(31,41,51,.08), 0 0 0 3px var(--safety-dim);
 }
 input::placeholder,textarea::placeholder{color:var(--ink3)}
 input[type=date]::-webkit-calendar-picker-indicator{
-  filter:invert(1) brightness(1.6);
+  filter:none;opacity:.7;
   cursor:pointer;
   padding:4px;
   border-radius:4px;
@@ -192,9 +191,9 @@ input[type=date]::-webkit-calendar-picker-indicator{
 }
 input[type=date]::-webkit-calendar-picker-indicator:hover{background:rgba(232,163,23,.18)}
 select{
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='13' height='9' fill='none'%3E%3Cpath d='M1 1.5l5.5 5.5 5.5-5.5' stroke='%239CA3AB' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='13' height='9' fill='none'%3E%3Cpath d='M1 1.5l5.5 5.5 5.5-5.5' stroke='%234B5865' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
   background-repeat:no-repeat; background-position:right 13px center; padding-right:38px; cursor:pointer;
-  color-scheme:dark;
+  color-scheme:light;
 }
 select option{background:var(--panel); color:var(--ink)}
 textarea{resize:vertical; min-height:76px; line-height:1.6}
@@ -307,7 +306,7 @@ textarea{resize:vertical; min-height:76px; line-height:1.6}
   display:inline-block; margin:20px auto 0; padding:10px 20px;
   background:var(--plate2); border:1px solid var(--line-strong); border-radius:var(--r8);
   font-family:'JetBrains Mono',monospace; font-size:13.5px; color:var(--safety);
-  box-shadow:inset 0 2px 4px rgba(0,0,0,.3);
+  box-shadow:inset 0 1px 2px rgba(31,41,51,.08);
 }
 .reset-btn{
   margin-top:26px; padding:12px 28px; background:var(--panel-lt); color:var(--ink); 
@@ -534,12 +533,12 @@ function addItem(){
         <div class="field"><label>封面檔（選填）</label>
           <div class="file-drop" id="coverdrop-${id}" onclick="document.getElementById('cover-${id}').click()">📎 點擊上傳封面檔</div>
           <input type="file" class="file-input" id="cover-${id}" onchange="fileSelected(${id},'cover')">
-          <div class="file-limit-note">單檔上限 50MB</div>
+          <div class="file-limit-note">單檔上限 100MB</div>
         </div>
         <div class="field"><label>內頁檔（選填）</label>
           <div class="file-drop" id="innerdrop-${id}" onclick="document.getElementById('inner-${id}').click()">📎 點擊上傳內頁檔</div>
           <input type="file" class="file-input" id="inner-${id}" onchange="fileSelected(${id},'inner')">
-          <div class="file-limit-note">單檔上限 50MB</div>
+          <div class="file-limit-note">單檔上限 100MB</div>
         </div>
       </div>
     </div>`;
@@ -551,7 +550,7 @@ function addItem(){
   div.querySelector('#name-'+id).focus();
 }
 function delItem(id){document.getElementById('item-'+id)?.remove()}
-const MAX_FILE_SIZE = 50 * 1024 * 1024; // 50MB
+const MAX_FILE_SIZE = 100 * 1024 * 1024; // 100MB
 
 function formatFileSize(bytes){
   if(bytes < 1024*1024) return (bytes/1024).toFixed(0) + ' KB';
@@ -568,12 +567,12 @@ function fileSelected(id,kind){
     const sizeStr = formatFileSize(file.size);
     const tooBig = file.size > MAX_FILE_SIZE;
 
-    drop.innerHTML = `${tooBig?'⚠':'✓'} ${file.name}<span class="file-size">${sizeStr}${tooBig?'　超過 50MB 上限':''}</span>`;
+    drop.innerHTML = `${tooBig?'⚠':'✓'} ${file.name}<span class="file-size">${sizeStr}${tooBig?'　超過 100MB 上限':''}</span>`;
     drop.classList.remove('has-file','file-toobig');
     drop.classList.add(tooBig ? 'file-toobig' : 'has-file');
 
     if(tooBig){
-      alert(`⚠️ 檔案過大：${file.name}（${sizeStr}）\n單檔上限為 50MB，請壓縮後再上傳`);
+      alert(`⚠️ 檔案過大：${file.name}（${sizeStr}）\n單檔上限為 100MB，請壓縮後再上傳`);
       input.value='';
       drop.textContent='📎 點擊上傳'+label;
       drop.classList.remove('has-file','file-toobig');
@@ -608,7 +607,7 @@ function validate(){
     return false;
   }
   if(hasOversized){
-    alert('⚠️ 有檔案超過 50MB 上限，請移除或壓縮後再送出');
+    alert('⚠️ 有檔案超過 100MB 上限，請移除或壓縮後再送出');
     return false;
   }
   return ok;
@@ -654,19 +653,51 @@ function fileToBase64(file){
   });
 }
 
-async function uploadFileDirectly(file, itemName, pickup){
-  const base64Data = await fileToBase64(file);
+const SINGLE_SHOT_MAX = 10 * 1024 * 1024;   // 10MB 以下一次傳完
+const CHUNK_SIZE = 3 * 1024 * 1024;         // 大檔每段 3MB（需為 256KB 的倍數）
+const sleep = ms => new Promise(r=>setTimeout(r,ms));
+
+async function postUpload(body){
   const res = await fetch(APPS_SCRIPT_UPLOAD_URL, {
     method:'POST',
     headers:{'Content-Type':'text/plain;charset=utf-8'},
-    body: JSON.stringify({
-      action:'upload', fileName:file.name, mimeType:file.type||'application/octet-stream',
-      base64Data, itemName, pickup
-    }),
+    body: JSON.stringify(body),
   });
-  const data = await res.json();
-  if(!data.success) throw new Error('檔案上傳失敗：'+(data.error||'未知錯誤'));
-  return data.url;
+  return res.json();
+}
+
+async function uploadFileDirectly(file, itemName, pickup, onProgress){
+  const mimeType = file.type||'application/octet-stream';
+  // 小檔：維持原本一次上傳
+  if(file.size <= SINGLE_SHOT_MAX){
+    const base64Data = await fileToBase64(file);
+    const data = await postUpload({ action:'upload', fileName:file.name, mimeType, base64Data, itemName, pickup });
+    if(!data.success) throw new Error('檔案上傳失敗：'+(data.error||'未知錯誤'));
+    return data.url;
+  }
+  // 大檔：分段上傳（需要 Apps Script 已加入大檔上傳程式）
+  const init = await postUpload({ action:'initUpload', fileName:file.name, mimeType, totalSize:file.size, itemName, pickup });
+  if(!init.success) throw new Error('大檔上傳失敗：'+(init.error||'Apps Script 尚未更新大檔功能'));
+  let offset = 0, tries = 0;
+  while(true){
+    const end = Math.min(offset + CHUNK_SIZE, file.size);
+    try{
+      const base64Data = await fileToBase64(file.slice(offset, end));
+      const d = await postUpload({ action:'uploadChunk', uploadId:init.uploadId, offset, base64Data });
+      if(!d.success) throw new Error(d.error||'分段失敗');
+      tries = 0;
+      if(d.done) return d.url;
+      offset = d.next > offset ? d.next : end;
+      if(onProgress) onProgress(Math.min(99, Math.round(offset/file.size*100)));
+    }catch(e){
+      if(++tries > 4) throw new Error('檔案上傳失敗：'+e.message);
+      await sleep(1500*tries);
+      try{ // 重新問伺服器已收到多少，從那裡續傳
+        const st = await postUpload({ action:'uploadStatus', uploadId:init.uploadId });
+        if(st.success){ if(st.done) return st.url; if(typeof st.next==='number') offset = st.next; }
+      }catch(_){}
+    }
+  }
 }
 
 // 「膠裝A4（許豪自備封面）」只給許豪老師本人使用，其他老師選這個類型時
@@ -758,8 +789,8 @@ async function submitOrder(){
       const coverInput=document.getElementById('cover-'+id);
       const innerInput=document.getElementById('inner-'+id);
       let coverLink='', innerLink='';
-      if(coverInput?.files[0]) coverLink = await uploadFileDirectly(coverInput.files[0], name, pickup);
-      if(innerInput?.files[0]) innerLink = await uploadFileDirectly(innerInput.files[0], name, pickup);
+      if(coverInput?.files[0]) coverLink = await uploadFileDirectly(coverInput.files[0], name, pickup, p=>{btn.innerHTML=`<span class="spin"></span>上傳第 ${i+1}/${cards.length} 項封面… ${p}%`});
+      if(innerInput?.files[0]) innerLink = await uploadFileDirectly(innerInput.files[0], name, pickup, p=>{btn.innerHTML=`<span class="spin"></span>上傳第 ${i+1}/${cards.length} 項內頁… ${p}%`});
 
       items.push({ name, teacher, type, qty, pages, coverLink, innerLink });
     }
